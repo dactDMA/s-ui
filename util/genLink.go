@@ -296,8 +296,8 @@ func naiveLink(
 			schemes = []string{"naive+https", "naive+quic"}
 		}
 		for _, scheme := range schemes {
-			links = append(links, linkURL(scheme, url.UserPassword(username, password),
-				stringOr(addr["server"], ""), port, params, stringOr(addr["remark"], "")))
+			transport := strings.ToUpper(strings.TrimPrefix(scheme, "naive+"))
+			links = append(links, linkURL(scheme, url.UserPassword(username, password), stringOr(addr["server"], ""), port, params, strings.TrimSpace(stringOr(addr["remark"], "")+" ["+transport+"]")))
 		}
 	}
 	return links
